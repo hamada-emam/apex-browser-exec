@@ -1,0 +1,50 @@
+name: apex-browser-exec
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "base64 JSON job spec"
+        required: true
+      commit:
+        description: "commit results back to the repo"
+        required: false
+        default: "false"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-1.49.1-chromium
+      - name: install browser
+        run: |
+          cd exec
+          npm i --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: run job
+        env:
+          JOB_B64: ${{ inputs.job }}
+          CALLBACK_SECRET: ${{ secrets.CALLBACK_SECRET }}
+        run: node exec/browser-exec.mjs
+      - name: commit results
+        if: ${{ always() && inputs.commit == 'true' }}
+        run: |
+          git config user.name "apex-browser"
+          git config user.email "apex-browser@users.noreply.github.com"
+          git add runs
+          git commit -m "run $(date -u +%FT%TZ)" || echo "nothing to commit"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: run-result
+          path: runs
+          retention-days: 7
