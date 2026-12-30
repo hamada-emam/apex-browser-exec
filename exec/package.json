@@ -1,0 +1,7 @@
+{
+  "name": "apex-browser-exec",
+  "private": true,
+  "type": "module",
+  "description": "APEX bot browser executor: runs a JSON step job in real Chromium on a free GitHub Actions runner",
+  "dependencies": { "playwright": "1.49.1" }
+}
