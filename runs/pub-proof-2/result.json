@@ -1,0 +1,82 @@
+{
+  "job_id": "pub-proof-2",
+  "goal": "اقرا صفحة مصر على ويكيبيديا وارجعلي العنوان وأول فقرة",
+  "status": "ok",
+  "route_used": "runner",
+  "engine": "playwright+chromium",
+  "started_at": "2026-12-30T22:32:09.191Z",
+  "attempts": [
+    {
+      "route": "runner",
+      "status": "ok",
+      "ms": 1917,
+      "final_url": "https://ar.wikipedia.org/wiki/%D9%85%D8%B5%D8%B1",
+      "title": "مصر - ويكيبيديا",
+      "block": null,
+      "needs_user": null,
+      "error": null,
+      "shots": [
+        "runs/pub-proof-2/a-01-wiki.jpg",
+        "runs/pub-proof-2/a-02-h1.jpg",
+        "runs/pub-proof-2/a-03-title.jpg",
+        "runs/pub-proof-2/a-04-para.jpg",
+        "runs/pub-proof-2/a-05-final-view.jpg"
+      ],
+      "steps": [
+        {
+          "op": "goto",
+          "ok": true,
+          "ms": 1102,
+          "note": "HTTP 200 https://ar.wikipedia.org/wiki/%D9%85%D8%B5%D8%B1",
+          "shot": "runs/pub-proof-2/a-01-wiki.jpg"
+        },
+        {
+          "op": "wait_selector",
+          "ok": true,
+          "ms": 31,
+          "note": "saw h1",
+          "shot": "runs/pub-proof-2/a-02-h1.jpg"
+        },
+        {
+          "op": "extract",
+          "ok": true,
+          "ms": 2,
+          "note": "page_title = مصر",
+          "shot": "runs/pub-proof-2/a-03-title.jpg"
+        },
+        {
+          "op": "extract",
+          "ok": true,
+          "ms": 2,
+          "note": "first_para = مِصرُ (رسميًّا: جُمْهُوْرِيَّةُ مِصْرَ العَرَبيَّةُ) دولةٌ عربية، عابرة للقارات، تمتد على الركن الشَّمالي الشرقي لإفريقي",
+          "shot": "runs/pub-proof-2/a-04-para.jpg"
+        },
+        {
+          "op": "shot",
+          "ok": true,
+          "ms": 0,
+          "note": "screenshot only",
+          "shot": "runs/pub-proof-2/a-05-final-view.jpg"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "page_title": "مصر",
+    "first_para": "مِصرُ (رسميًّا: جُمْهُوْرِيَّةُ مِصْرَ العَرَبيَّةُ) دولةٌ عربية، عابرة للقارات، تمتد على الركن الشَّمالي الشرقي لإفريقيا والركنِ الجَنوبي الغربي من آسيا بجسر بري شكلته شبه جزيرة سَيناء. قُدِّر عدد سكانها بأكثرَ من 120 مليون نسَمة؛ لتكون الثالثةَ عشْرة بين دول العالم سكانًا، والأكثر سكاناً عربيًّا وشرقًا أوسطيًّا.[18] يحدها شَمالاً: البحر المتوسط، وجَنوباً: السودان، وشرقاً: البحر الأحمر، ومن الشَّمال الشرقي: فِلَسطين (إسرائيل وقِطَاع غزة)، وغرباً: ليبيا. مِساحتها نحو 1,010,408 كيلومترًا مربعًا،[1] المأهولة منها 78,990 كم2، فهي 7.8% من مِساحتها كلِّها.[19] ومِصر، إداريًّا، 27 محافظة، كل منها على تقسيماتٍ إدارية أصغر، وهي المراكز أو الأقسام.[20]"
+  },
+  "needs_user": null,
+  "fallback": null,
+  "shots": [
+    "runs/pub-proof-2/a-01-wiki.jpg",
+    "runs/pub-proof-2/a-02-h1.jpg",
+    "runs/pub-proof-2/a-03-title.jpg",
+    "runs/pub-proof-2/a-04-para.jpg",
+    "runs/pub-proof-2/a-05-final-view.jpg"
+  ],
+  "error": null,
+  "final_url": "https://ar.wikipedia.org/wiki/%D9%85%D8%B5%D8%B1",
+  "title": "مصر - ويكيبيديا",
+  "finished_at": "2026-12-30T22:32:11.368Z",
+  "ms": 2177
+}
